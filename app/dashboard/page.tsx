@@ -1,13 +1,13 @@
 "use client";
 
 import React from 'react';
+import Image from 'next/image';
 import Sidebar from '@/components/Sidebar';
 import PromptInterface from '@/components/PromptInterface';
 import { 
   LayoutGrid, 
   Clock, 
   Star, 
-  TrendingUp,
   Search
 } from 'lucide-react';
 
@@ -115,6 +115,14 @@ function TemplateCard({ title, category }: { title: string, category: string }) 
   return (
     <div className="p-4 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-all cursor-pointer group">
       <div className="aspect-video rounded-lg bg-zinc-800 mb-3 overflow-hidden relative">
+        <Image
+          src="/next.svg"
+          width={100}
+          height={100}
+          style={{ width: "100%", height: "auto" }}
+          alt={title}
+          className="opacity-20 group-hover:opacity-40 transition-opacity p-8"
+        />
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
       </div>
       <h4 className="text-sm font-bold">{title}</h4>
